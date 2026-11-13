@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101a2d">
+  <meta name="theme-color" content="#C23525">
   <title>SNAG Campus Expansion Priority Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <style>
     :root {
@@ -17,7 +20,7 @@
       --navy: #101a2d;
       --muted: #6b7890;
       --border: #e2e8f0;
-      --blue: #2f61d5;
+      --accent: #C23525;
     }
 
     * { box-sizing: border-box; }
@@ -28,8 +31,8 @@
       padding: 26px max(24px, calc((100vw - 1440px) / 2));
       color: #f7f9ff;
       background:
-        radial-gradient(ellipse at 86% 20%, rgb(91 126 222 / 36%), transparent 34%),
-        linear-gradient(112deg, #101a2d 0%, #172643 72%, #223d6c 100%);
+        radial-gradient(ellipse at 86% 20%, rgb(194 53 37 / 38%), transparent 34%),
+        linear-gradient(112deg, #5c1a13 0%, #8e281e 72%, #C23525 100%);
     }
 
     .brand {
@@ -100,8 +103,8 @@
     .metrics { margin-bottom: 0; }
     .dashboard-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; padding: 5px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
     .dashboard-tab { min-height: 38px; padding: 0 15px; border: 0; border-radius: 7px; color: #526179; background: transparent; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .dashboard-tab[aria-selected="true"] { color: #fff; background: #19345a; }
-    .dashboard-tab:focus-visible { outline: 3px solid rgb(47 97 213 / 30%); outline-offset: 2px; }
+    .dashboard-tab[aria-selected="true"] { color: #fff; background: var(--accent); }
+    .dashboard-tab:focus-visible { outline: 3px solid rgb(194 53 37 / 30%); outline-offset: 2px; }
     .tab-panel > * + * { margin-top: 20px; }
     .existing-score-summary { padding: 12px 18px; border-bottom: 1px solid var(--border); color: #526179; font-size: 12px; line-height: 1.6; }
     .existing-score-summary strong { color: #273750; }
@@ -120,7 +123,7 @@
     .weight-control { display: grid; gap: 5px; color: #526179; font-size: 11px; font-weight: 650; }
     .weight-control-label { display: flex; justify-content: space-between; gap: 8px; }
     .weight-control-value { color: #17243b; font-variant-numeric: tabular-nums; }
-    .weight-control input[type="range"] { width: 100%; min-height: 24px; accent-color: #2f61d5; cursor: pointer; }
+    .weight-control input[type="range"] { width: 100%; min-height: 24px; accent-color: var(--accent); cursor: pointer; }
     .weight-status-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .weight-total { color: #273750; font-size: 13px; font-weight: 750; font-variant-numeric: tabular-nums; }
     .weight-status { flex: 1 1 300px; min-height: 16px; color: var(--muted); font-size: 11px; }
@@ -128,7 +131,7 @@
     .weight-reset { min-height: 34px; padding: 0 11px; border: 1px solid #dce3ed; border-radius: 7px; color: #263650; background: #fff; font: inherit; font-size: 11px; font-weight: 650; cursor: pointer; }
     .weight-reset:hover { background: #f5f8fc; }
     .explainable { cursor: help; text-decoration: underline dotted rgb(93 111 139 / 55%); text-underline-offset: 3px; }
-    .explainable:focus-visible { border-radius: 3px; outline: 3px solid rgb(47 97 213 / 30%); outline-offset: 3px; }
+    .explainable:focus-visible { border-radius: 3px; outline: 3px solid rgb(194 53 37 / 30%); outline-offset: 3px; }
     #number-explanation-tooltip {
       position: fixed;
       z-index: 2000;
@@ -209,7 +212,7 @@
       font-size: 12px;
     }
 
-    .control:focus-visible { outline: 3px solid rgb(47 97 213 / 22%); outline-offset: 1px; }
+    .control:focus-visible { outline: 3px solid rgb(194 53 37 / 22%); outline-offset: 1px; }
     .search { flex: 1 1 210px; max-width: 330px; }
     .filter { min-width: 190px; }
     .sort { min-width: 160px; }
@@ -229,9 +232,16 @@
     .rankings-table th:nth-child(6), .rankings-table td:nth-child(6) { min-width: 150px; }
     .rankings-table th:nth-child(7), .rankings-table td:nth-child(7) { min-width: 100px; }
     .sort-button { padding: 0; border: 0; color: inherit; background: transparent; font: inherit; font-weight: inherit; letter-spacing: inherit; text-align: inherit; text-transform: inherit; cursor: pointer; }
-    .sort-button:focus-visible, .campus-button:focus-visible { outline: 3px solid rgb(47 97 213 / 30%); outline-offset: 3px; }
-    .campus-button { padding: 0; border: 0; color: #2f61d5; background: transparent; font: inherit; font-weight: 720; text-align: left; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
-    .compare-checkbox { width: 18px; height: 18px; accent-color: #2f61d5; cursor: pointer; }
+    .sort-button:focus-visible, .campus-button:focus-visible { outline: 3px solid rgb(194 53 37 / 30%); outline-offset: 3px; }
+    .campus-button { display: flex; align-items: center; gap: 8px; padding: 0; border: 0; color: var(--accent); background: transparent; font: inherit; font-weight: 720; text-align: left; text-underline-offset: 2px; cursor: pointer; }
+    .school-logo-badge { position: relative; display: inline-grid; flex: 0 0 32px; width: 32px; height: 32px; place-items: center; overflow: hidden; border-radius: 50%; color: #fff; background: var(--accent); font-size: 9px; font-weight: 800; line-height: 1; }
+    .school-logo-image { position: absolute; inset: 3px; width: 26px; height: 26px; border: 1px solid rgb(255 255 255 / 70%); border-radius: 50%; background: #fff; object-fit: contain; opacity: 0; transition: opacity .12s ease; }
+    .school-logo-badge.has-image .school-logo-image { opacity: 1; }
+    .school-logo-badge.has-image .school-logo-fallback, .school-logo-badge.image-failed .school-logo-image { display: none; }
+    .school-identity { display: flex; min-width: 0; align-items: center; gap: 8px; }
+    .school-identity-label { min-width: 0; }
+    .campus-button .school-identity-label { text-decoration: underline; text-underline-offset: 2px; }
+    .compare-checkbox { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
     .compare-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 20px; color: var(--muted); font-size: 11px; }
     .compare-status { min-height: 16px; }
     .comparison-panel { margin-top: 12px; }
@@ -239,7 +249,7 @@
     .comparison-table { min-width: 750px; table-layout: fixed; }
     .comparison-table th:first-child, .comparison-table td:first-child { width: 190px; text-align: left; }
     .comparison-table th { vertical-align: top; }
-    .compare-campus-name { display: block; color: #263650; font-size: 12px; font-weight: 750; }
+    .compare-campus-name { display: flex; align-items: center; gap: 8px; color: #263650; font-size: 12px; font-weight: 750; }
     .compare-campus-meta { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; font-weight: 450; line-height: 1.5; }
     .compare-cell { min-width: 170px; text-align: left; vertical-align: top; line-height: 1.65; }
     .compare-cell-label { color: var(--muted); }
@@ -287,9 +297,11 @@
     tbody tr:last-child td { border-bottom: 0; }
 
     .rank { color: #8895a8; font-variant-numeric: tabular-nums; font-weight: 650; }
-    .school-name { display: block; color: #17243b; font-weight: 720; line-height: 1.4; }
+    .school-name { display: flex; align-items: center; gap: 8px; color: #17243b; font-weight: 720; line-height: 1.4; }
     .school-state { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
-    .benchmark-name { display: block; color: #34445c; font-weight: 620; line-height: 1.35; }
+    .benchmark-name { display: flex; align-items: center; gap: 8px; color: #34445c; font-weight: 620; line-height: 1.35; }
+    .rankings-school { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; }
+    .existing-school-identity { min-width: 185px; }
     .note { display: block; max-width: 190px; overflow: hidden; margin-top: 3px; color: #8490a2; font-size: 10px; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
 
     .fit-cell { white-space: nowrap; }
@@ -326,8 +338,9 @@
     .map-key { display: inline-flex; align-items: center; gap: 6px; }
     .map-band { display: inline-flex; align-items: center; gap: 5px; padding: 4px 7px; border: 1px solid #e8edf2; border-radius: 999px; color: #304158; background: #fff; white-space: nowrap; }
     .map-band-swatch { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--band-color); }
-    .map-star { color: #19345a; font-size: 16px; line-height: 1; }
-    #campus-map { width: 100%; height: min(58vh, 570px); min-height: 360px; background: #eaf0f4; }
+    .map-candidate-icon { width: 15px; height: 20px; overflow: visible; filter: drop-shadow(0 1px 2px rgb(16 26 45 / 35%)); }
+    .map-existing-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #111; }
+    #campus-map { width: 100%; height: min(58vh, 570px); min-height: 360px; background: #fff; }
     .map-note { padding: 10px 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 10px; line-height: 1.5; }
     .map-fallback { padding: 9px 18px; border-top: 1px solid var(--border); color: #78551c; background: #fff9e8; font-size: 11px; line-height: 1.5; }
     .leaflet-container { font: inherit; }
@@ -337,20 +350,10 @@
     .popup-meta { color: #6b7890; font-size: 11px; }
     .popup-score { margin-top: 5px; color: #263650; font-size: 12px; font-weight: 700; }
     .popup-breakdown { margin-top: 7px; color: #526179; font-size: 11px; white-space: pre-line; }
-    .benchmark-pin-icon { border: 0; background: transparent; }
-    .benchmark-pin-icon span {
-      display: grid;
-      width: 26px;
-      height: 26px;
-      place-items: center;
-      border: 2px solid white;
-      border-radius: 50%;
-      color: white;
-      background: #19345a;
-      box-shadow: 0 1px 5px rgb(16 26 45 / 50%);
-      font-size: 14px;
-      line-height: 1;
-    }
+    .benchmark-dot-icon { border: 0; background: transparent; }
+    .benchmark-dot-icon span { display: block; width: 10px; height: 10px; border: 1px solid #fff; border-radius: 50%; background: #111; box-shadow: 0 1px 3px rgb(16 26 45 / 40%); }
+    .comparison-pin-icon { border: 0; background: transparent; }
+    .comparison-pin-icon svg { display: block; overflow: visible; filter: drop-shadow(0 2px 2px rgb(16 26 45 / 38%)); }
     .map-error { max-width: 290px; padding: 10px 12px; border: 1px solid #d5dce5; border-radius: 6px; color: #526179; background: rgb(255 255 255 / 94%); font-size: 12px; line-height: 1.5; }
 
     .method {
@@ -397,15 +400,15 @@
     .details-factor-name { font-weight: 680; }
     .details-factor-value { color: #526179; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .details-bar-track { height: 8px; overflow: hidden; border-radius: 99px; background: #edf1f5; }
-    .details-bar { height: 100%; border-radius: inherit; background: #2f61d5; }
+    .details-bar { height: 100%; border-radius: inherit; background: var(--accent); }
     .details-factor-meta { display: flex; flex-wrap: wrap; gap: 6px 15px; margin-top: 6px; color: var(--muted); font-size: 10px; }
     .details-factor-source { overflow-wrap: anywhere; }
-    .details-factor-source a, .details-map-link { color: #2f61d5; }
+    .details-factor-source a, .details-map-link { color: var(--accent); }
     .details-insights { padding: 12px 14px; border: 1px solid #dfe7f3; border-radius: 9px; color: #34445c; background: #f7f9fc; font-size: 12px; line-height: 1.55; }
     .details-insights p { margin: 0; }
     .details-insights p + p { margin-top: 7px; }
     .details-disclaimer { margin: 10px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
-    .details-map-link { display: inline-block; margin-top: 14px; color: #2f61d5; font-size: 12px; font-weight: 650; }
+    .details-map-link { display: inline-block; margin-top: 14px; color: var(--accent); font-size: 12px; font-weight: 650; }
 
     @media (max-width: 640px) {
       .details-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -463,12 +466,13 @@
             <span class="map-band"><i class="map-band-swatch" style="--band-color:#f1c84b"></i>40–&lt;60</span>
             <span class="map-band"><i class="map-band-swatch" style="--band-color:#ef8b32"></i>20–&lt;40</span>
             <span class="map-band"><i class="map-band-swatch" style="--band-color:#d64545"></i>&lt;20</span>
-            <span class="map-key"><i class="map-star">★</i>Existing SNAG campus</span>
+            <span class="map-key"><svg class="map-candidate-icon" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1C5.9 1 1 5.9 1 12c0 7.6 11 19 11 19s11-11.4 11-19C23 5.9 18.1 1 12 1Z" fill="#C23525"></path><circle cx="12" cy="12" r="4" fill="white"></circle></svg>Prospective campus</span>
+            <span class="map-key"><i class="map-existing-dot" aria-hidden="true"></i>Existing SNAG campus</span>
           </div>
         </div>
         <div id="campus-map" role="application" aria-label="Map showing comparison schools and SNAG benchmark campuses"></div>
         <div class="map-fallback" id="map-fallback" role="status" aria-live="polite" hidden></div>
-        <div class="map-note">Priority scores are a screening aid, not a demand forecast or final expansion decision. Existing SNAG campus markers and research links are contextual only. Campus pin locations are approximate. The basemap needs an internet connection; if tiles are unavailable, campus markers and scores remain available.</div>
+        <div class="map-note">Prospective campus pin color shows its score band, and pin size increases with score. Valid weight changes update candidate scores and map pins together. State boundaries are based on U.S. Census Bureau TIGERweb data. Existing SNAG campus stars and research links are contextual only. Campus pin locations are approximate. Scores are a screening aid, not a demand forecast or final expansion decision.</div>
       </section>
     </section>
 
@@ -605,6 +609,7 @@
   </dialog>
 
   <script src="./dashboard-data.js"></script>
+  <script src="./us-states.js"></script>
   <script src="./scoring.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
@@ -632,6 +637,38 @@
       }));
       const metricsByKey = new Map(metrics.map((metric) => [metric.key, metric]));
       const conditionsByKey = new Map((SCORING?.conditions ?? []).map((condition) => [condition.key, condition]));
+      const schoolLogoDomains = new Map([
+        ["arizona-state", "asu.edu"],
+        ["baylor", "baylor.edu"],
+        ["bowling-green-state", "bgsu.edu"],
+        ["cal-poly-slo", "calpoly.edu"],
+        ["central-michigan", "cmich.edu"],
+        ["cincinnati", "uc.edu"],
+        ["colorado-state", "colostate.edu"],
+        ["cu-boulder", "colorado.edu"],
+        ["eastern-michigan", "emich.edu"],
+        ["florida-state", "fsu.edu"],
+        ["gainesville-uf", "ufl.edu"],
+        ["illinois-state", "illinoisstate.edu"],
+        ["indiana-university", "iu.edu"],
+        ["kent-state", "kent.edu"],
+        ["kentucky", "uky.edu"],
+        ["louisville", "louisville.edu"],
+        ["miami-university", "miamioh.edu"],
+        ["ohio-state", "osu.edu"],
+        ["ohio-university", "ohio.edu"],
+        ["penn-state", "psu.edu"],
+        ["purdue", "purdue.edu"],
+        ["south-carolina", "sc.edu"],
+        ["tcu", "tcu.edu"],
+        ["tennessee", "utk.edu"],
+        ["texas-am", "tamu.edu"],
+        ["uc-santa-barbara", "ucsb.edu"],
+        ["university-of-michigan", "umich.edu"],
+        ["university-of-toledo", "utoledo.edu"],
+        ["ut-austin", "utexas.edu"],
+        ["western-michigan", "wmich.edu"]
+      ]);
       const rows = [];
       const coordinates = {
         "uc-santa-barbara": [34.4140, -119.8489],
@@ -678,8 +715,35 @@
       function escapeHtml(value) {
         return String(value ?? "").replace(/[&<>"']/g, (character) => ({
           "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-        })[character]);
+        }[character]));
       }
+
+      function schoolIdentityHtml(id, campus) {
+        const domain = schoolLogoDomains.get(id);
+        const initials = String(campus ?? "")
+          .replace(/\([^)]*\)/g, "")
+          .split(/\s+/)
+          .filter((part) => part && !["university", "of", "at", "the", "and", "campus", "tbd"].includes(part.toLowerCase()))
+          .map((part) => part[0])
+          .join("")
+          .slice(0, 3)
+          .toUpperCase() || "?";
+        const image = domain
+          ? `<img class="school-logo-image" src="https://www.google.com/s2/favicons?domain_url=https%3A%2F%2F${domain}&amp;sz=128" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
+          : "";
+        return `<span class="school-identity"><span class="school-logo-badge" aria-hidden="true"><span class="school-logo-fallback">${escapeHtml(initials)}</span>${image}</span><span class="school-identity-label">${escapeHtml(campus)}</span></span>`;
+      }
+
+      document.addEventListener("load", (event) => {
+        const image = event.target;
+        if (!(image instanceof HTMLImageElement) || !image.matches(".school-logo-image")) return;
+        image.closest(".school-logo-badge")?.classList.add("has-image");
+      }, true);
+      document.addEventListener("error", (event) => {
+        const image = event.target;
+        if (!(image instanceof HTMLImageElement) || !image.matches(".school-logo-image")) return;
+        image.closest(".school-logo-badge")?.classList.add("image-failed");
+      }, true);
 
       const explanationTooltip = document.getElementById("number-explanation-tooltip");
       let pointerExplanationTarget = null;
@@ -903,6 +967,18 @@
         return "#d64545";
       }
 
+      function comparisonPinIcon(color, score, selected = false) {
+        const height = 30 + Math.max(0, Math.min(100, score ?? 0)) * 0.08 + (selected ? 4 : 0);
+        const width = height * 0.75;
+        const icon = L.divIcon({
+          className: "comparison-pin-icon",
+          html: `<svg width="${width}" height="${height}" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1C5.9 1 1 5.9 1 12c0 7.6 11 19 11 19s11-11.4 11-19C23 5.9 18.1 1 12 1Z" fill="${color}" stroke="white" stroke-width="1.5"></path><circle cx="12" cy="12" r="4" fill="white"></circle></svg>`,
+          iconSize: [width, height],
+          iconAnchor: [width / 2, height]
+        });
+        return { icon, height };
+      }
+
       function popup(title, subtitle, row = null) {
         const rank = row === null ? null : priorityRankMap().get(row.comparison.id);
         const scoreLine = row === null ? "" : `
@@ -918,40 +994,24 @@
           return;
         }
 
-        campusMap = L.map(container, { scrollWheelZoom: false }).setView([38.5, -96], 4);
-        const basemapStatus = L.control({ position: "topright" });
-        basemapStatus.onAdd = () => {
-          const element = L.DomUtil.create("div", "map-error");
-          element.setAttribute("role", "status");
-          element.hidden = true;
-          return element;
-        };
-        basemapStatus.addTo(campusMap);
+        if (!window.SNAG_US_STATES?.features?.length) {
+          throw new Error("The U.S. state boundary data did not load. Check that us-states.js is available next to index.html.");
+        }
 
-        const esri = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
-          maxZoom: 19,
-          attribution: "Tiles &copy; Esri"
-        });
-        let tileFailures = 0;
-        const setBasemap = (layer, fallback) => {
-          tileFailures = 0;
-          let failureHandled = false;
-          layer.on("tileerror", () => {
-            tileFailures += 1;
-            if (tileFailures < 3 || failureHandled) return;
-            failureHandled = true;
-            if (fallback) {
-              campusMap.removeLayer(layer);
-              setBasemap(fallback, null);
-            } else {
-              basemapStatus.getContainer().textContent =
-                "Basemap tiles are blocked or unavailable. Campus markers and scores are still available.";
-              basemapStatus.getContainer().hidden = false;
-            }
-          });
-          layer.addTo(campusMap);
-        };
-        setBasemap(esri, null);
+        campusMap = L.map(container, { scrollWheelZoom: false, attributionControl: false });
+        const stateLayer = L.geoJSON(window.SNAG_US_STATES, {
+          interactive: false,
+          style: {
+            color: "#111",
+            weight: 2.4,
+            opacity: 1,
+            fillColor: "#fff",
+            fillOpacity: 1,
+            lineCap: "round",
+            lineJoin: "round"
+          }
+        }).addTo(campusMap);
+        campusMap.fitBounds(stateLayer.getBounds(), { padding: [18, 18] });
         benchmarkLayer = L.layerGroup().addTo(campusMap);
         comparisonLayer = L.layerGroup().addTo(campusMap);
         connectionLayer = L.layerGroup().addTo(campusMap);
@@ -969,15 +1029,15 @@
           const point = coordinates[benchmark.id];
           if (!point) throw new Error(`Map coordinates are missing for ${benchmark.campus}.`);
           const marker = L.marker(point, {
-            icon: L.divIcon({ className: "benchmark-pin-icon", html: "<span>★</span>", iconSize: [26, 26], iconAnchor: [13, 13] })
+            icon: L.divIcon({ className: "benchmark-dot-icon", html: "<span></span>", iconSize: [10, 10], iconAnchor: [5, 5] })
           }).bindPopup(popup(benchmark.campus, `${benchmark.city}, ${benchmark.state} · SNAG benchmark`, null));
           marker.bindTooltip(benchmark.campus);
           marker.addTo(benchmarkLayer);
         }
 
         if (clusterCoordinates.length) {
-          L.circleMarker(clusterCenter, {
-            radius: 11, color: "#fff", weight: 2, fillColor: "#19345a", fillOpacity: 1
+          L.marker(clusterCenter, {
+            icon: L.divIcon({ className: "benchmark-dot-icon", html: "<span></span>", iconSize: [10, 10], iconAnchor: [5, 5] })
           }).bindPopup(popup("Ohio campus cluster average", "Five Ohio SNAG campuses · profile average, location shown at their geographic center", null))
             .bindTooltip("Ohio campus cluster average")
             .addTo(benchmarkLayer);
@@ -998,17 +1058,11 @@
             continue;
           }
           const color = fitColor(row.priorityScore);
-          const baseRadius = 5 + (row.priorityScore ?? 0) / 15;
-          const marker = L.circleMarker(comparisonPoint, {
-            radius: baseRadius,
-            color: "#fff",
-            weight: 2,
-            fillColor: color,
-            fillOpacity: 0.9
-          }).bindPopup(popup(row.comparison.campus, `${row.comparison.city}, ${row.comparison.state} · Research-linked to ${row.benchmark.campus}`, row))
-            .bindTooltip(escapeHtml(overallExplanation(row)), { sticky: true, direction: "top" });
+          const { icon } = comparisonPinIcon(color, row.priorityScore);
+          const marker = L.marker(comparisonPoint, { icon })
+            .bindTooltip(escapeHtml(row.comparison.campus), { sticky: true, direction: "top" });
           marker.addTo(comparisonLayer);
-          comparisonMarkers.set(row.comparison.id, { marker, row, color, baseRadius });
+          comparisonMarkers.set(row.comparison.id, { marker, row, color });
           marker.on("click", () => showCampusDetails(row));
 
           if (!row.benchmark.cluster) {
@@ -1060,14 +1114,9 @@
       function highlightCampusMarker(campusId) {
         for (const [id, entry] of comparisonMarkers) {
           const selected = id === campusId;
-          entry.marker.setStyle({
-            color: selected ? "#17243b" : "#fff",
-            weight: selected ? 4 : 2,
-            fillColor: entry.color,
-            fillOpacity: selected ? 1 : 0.9
-          });
-          entry.marker.setRadius(selected ? entry.baseRadius + 4 : entry.baseRadius);
-          if (selected) entry.marker.bringToFront();
+          const { icon } = comparisonPinIcon(entry.color, entry.row.priorityScore, selected);
+          entry.marker.setIcon(icon);
+          entry.marker.setZIndexOffset(selected ? 1000 : 0);
         }
 
         const selected = comparisonMarkers.get(campusId);
@@ -1216,7 +1265,7 @@
         document.getElementById("existing-score-body").innerHTML = existingScores.map((score, index) => `
           <tr>
             <td>${index + 1}</td>
-            <td>${escapeHtml(score.campus)}</td>
+            <td class="existing-school-identity">${schoolIdentityHtml(score.id, score.campus)}</td>
             <td>${score.total === null ? "N/A" : `${score.total.toFixed(2)} / 100`}${score.provisional ? " · provisional" : ""}</td>
             ${SCORING.conditions.map((condition) => `<td>${score.conditionSubtotals[condition.key].toFixed(2)}</td>`).join("")}
             <td>${score.dataCompleteness.availableCount}/${score.dataCompleteness.indicatorCount}</td>
@@ -1418,7 +1467,7 @@
           const enrollment = formatValue(metricsByKey.get("undergrad_enrollment"), row.comparison.undergrad_enrollment);
           return `<tr>
             <td class="rank">${ranks.get(row.comparison.id)}</td>
-            <td><button class="campus-button" type="button" data-campus-id="${escapeHtml(row.comparison.id)}">${escapeHtml(row.comparison.campus)}</button></td>
+            <td><button class="campus-button" type="button" data-campus-id="${escapeHtml(row.comparison.id)}">${schoolIdentityHtml(row.comparison.id, row.comparison.campus)}</button></td>
             <td>${escapeHtml(row.comparison.state)}</td>
             <td>${escapeHtml(enrollment)}</td>
             <td><span class="rank-score">${score}</span>${row.provisional ? `<span class="provisional-label">Provisional subtotal</span>` : ""}</td>
@@ -1454,7 +1503,7 @@
               : "";
           const score = row.priorityScore === null ? "Not scored" : `${row.priorityScore.toFixed(2)} / 100`;
           return `<th scope="col">
-            <span class="compare-campus-name">${escapeHtml(row.comparison.campus)}</span>
+            <span class="compare-campus-name">${schoolIdentityHtml(row.comparison.id, row.comparison.campus)}</span>
             <span class="compare-campus-meta">${escapeHtml(row.comparison.state)} · Rank #${ranks.get(row.comparison.id)}</span>
             <span class="compare-campus-meta">Priority score: <span class="compare-score ${totalClass}">${score}${row.provisional ? " · provisional" : ""}</span></span>
             <span class="compare-campus-meta">${escapeHtml(category.label)}</span>
@@ -1601,7 +1650,7 @@
       }
 
       function renderCampusDetails(row) {
-        document.getElementById("details-title").textContent = row.comparison.campus;
+        document.getElementById("details-title").innerHTML = schoolIdentityHtml(row.comparison.id, row.comparison.campus);
         document.getElementById("details-subtitle").textContent =
           `${row.comparison.state} · Undergraduate enrollment: ${formatValue(metricsByKey.get("undergrad_enrollment"), row.comparison.undergrad_enrollment)} · Research context: ${row.benchmark.campus}`;
 
@@ -1709,6 +1758,9 @@
         document.getElementById("table-body").innerHTML = visible.map((row) => {
           const rank = [...rows].sort(comparePriority).findIndex((item) => item.comparison.id === row.comparison.id) + 1;
           const note = row.comparison.snag_note ?? "";
+          const benchmarkIdentity = row.benchmark.cluster
+            ? escapeHtml(row.benchmark.campus)
+            : schoolIdentityHtml(row.benchmark.id, row.benchmark.campus);
           const rankExplanation =
             `What rank ${rank} means: ${row.comparison.campus} ranks ${rank} of ${rows.length} prospective campuses by Campus Expansion Priority Score.\n\nHow calculated: complete totals sort first, followed by provisional subtotals; within each group, unrounded totals sort highest first. Exact ties are ordered alphabetically. Rank is global and does not change when you filter the list.\n\nMeaning: a screening order, not a decision to expand.`;
           const cells = row.cells.map((cell) => {
@@ -1718,8 +1770,8 @@
           }).join("");
           return `<tr>
             <td class="rank"><span ${explanationAttributes(rankExplanation)}>${rank}</span></td>
-            <td><span class="school-name">${escapeHtml(row.comparison.campus)}</span><span class="school-state">${escapeHtml(row.comparison.state)}</span></td>
-            <td><span class="benchmark-name">${escapeHtml(row.benchmark.campus)}</span><span class="note" title="${escapeHtml(note)}">${escapeHtml(note)}</span></td>
+            <td><span class="school-name">${schoolIdentityHtml(row.comparison.id, row.comparison.campus)}</span><span class="school-state">${escapeHtml(row.comparison.state)}</span></td>
+            <td><span class="benchmark-name">${benchmarkIdentity}</span><span class="note" title="${escapeHtml(note)}">${escapeHtml(note)}</span></td>
             <td class="fit-cell"><span class="fit-score" ${explanationAttributes(overallExplanation(row))}>${row.priorityScore === null ? "N/A" : `${row.priorityScore.toFixed(2)} / 100`}</span>${row.provisional ? `<span class="note">Provisional · ${row.score.dataCompleteness.availableCount}/${row.score.dataCompleteness.indicatorCount} indicators</span>` : ""}</td>
             ${cells}
           </tr>`;
@@ -1742,7 +1794,7 @@
           `<div class="map-error" role="alert">${escapeHtml(error instanceof Error ? error.message : "The map could not be initialized.")}</div>`;
       }
       document.getElementById("source-note").textContent =
-        `Sources: ${DATA.sources.comparisons} for prospective-campus indicators; ${DATA.sources.benchmarks} for existing-campus map, score comparison, and research context; and Snag Survey (Responses) - Form Responses 1.csv (61 responses) for background only. Existing SNAG campus metrics do not affect prospective-campus scores. Source URLs for prospective-campus metrics appear in each heatmap cell’s tooltip.`;
+        `Sources: ${DATA.sources.comparisons} for prospective-campus indicators; ${DATA.sources.benchmarks} for existing-campus map, score comparison, and research context; and Snag Survey (Responses) - Form Responses 1.csv (61 responses) for background only. Existing SNAG campus metrics do not affect prospective-campus scores. Source URLs for prospective-campus metrics appear in each heatmap cell’s tooltip. School icons use official-domain favicons loaded through Google’s favicon service; initials appear if an icon is unavailable. Arizona (campus TBD) uses initials because its attribution is uncertain.`;
 
       for (const id of ["search", "benchmark-filter", "sort"]) {
         document.getElementById(id).addEventListener(id === "search" ? "input" : "change", render);
